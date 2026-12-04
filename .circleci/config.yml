@@ -39,7 +39,11 @@ jobs:
           name: Publish package
           command: |
             export NPM_ID_TOKEN=$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')
-            npm publish
+            # TEMP DEBUG: print the (non-secret) claims payload only, never the token itself
+            echo "token length: ${#NPM_ID_TOKEN}"
+            echo "$NPM_ID_TOKEN" | cut -d. -f2 | tr '_-' '/+' | { read p; echo "${p}=="; } | base64 -d 2>/dev/null; echo
+            npm --version
+            npm publish --loglevel verbose
 
 workflows:
   test-deploy:
