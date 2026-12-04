@@ -16,6 +16,15 @@ export declare function isKennitalaPart(str?: string): boolean;
 export declare function isCompany(kt?: string): boolean;
 ```
 
+## CI/CD
+
+The pipeline runs on [CircleCI](https://app.circleci.com/pipelines/github/tryggingamidstodin/kennitala-utility) (see `.circleci/config.yml`):
+
+1. `test` - installs dependencies, then builds and tests (`npm run ci`).
+2. `deploy` - runs after `test` succeeds and publishes the package to npm.
+
+The `tryggingamidstodin` github user is the administrator of both the CircleCI project and the GitHub repository.
+
 ## Changes
 
 [changelog.md](https://github.com/tryggingamidstodin/kennitala-utility/blob/master/CHANGELOG.md)
