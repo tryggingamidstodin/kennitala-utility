@@ -18,12 +18,12 @@ export declare function isCompany(kt?: string): boolean;
 
 ## CI/CD
 
-The pipeline runs on [CircleCI](https://app.circleci.com/pipelines/github/tryggingamidstodin/kennitala-utility) (see `.circleci/config.yml`):
+The pipeline runs on [GitHub Actions](https://github.com/tryggingamidstodin/kennitala-utility/actions) (see `.github/workflows/ci.yml`):
 
-1. `test` - installs dependencies, then builds and tests (`npm run ci`).
-2. `deploy` - runs after `test` succeeds and publishes the package to npm.
+1. `test` - runs on pull requests and pushes to `master`. Installs dependencies, then builds and tests (`npm run ci`).
+2. `publish` - runs on pushes to `master` after `test` succeeds. Publishes the package to npm unless the version in `package.json` is already published, so bump the version (`npm version`) to release.
 
-The `tryggingamidstodin` github user is the administrator of both the CircleCI project and the GitHub repository.
+Publishing uses npm [trusted publishing](https://docs.npmjs.com/trusted-publishers) (OIDC), so no npm token is stored. The trusted publisher on npmjs.com must point to this repository and the workflow file `ci.yml`.
 
 ## Changes
 
