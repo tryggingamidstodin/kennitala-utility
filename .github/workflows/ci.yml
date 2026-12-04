@@ -47,4 +47,4 @@ jobs:
       - if: steps.version.outputs.publish == 'true'
         run: npm ci
       - if: steps.version.outputs.publish == 'true'
-        run: npm publish # prepublishOnly runs clean, compile and test
+        run: npm publish --loglevel verbose # prepublishOnly runs clean, compile and test
