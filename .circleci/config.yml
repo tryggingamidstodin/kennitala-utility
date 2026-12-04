@@ -1,4 +1,4 @@
-version: 2
+version: 2.1
 
 defaults: &defaults
   working_directory: ~/repo
@@ -43,7 +43,6 @@ jobs:
           command: npm publish
 
 workflows:
-  version: 2
   test-deploy:
     jobs:
       - test
