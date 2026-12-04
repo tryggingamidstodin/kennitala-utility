@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "module": "es2015",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "outDir": "dist/esm"
   }
 }
