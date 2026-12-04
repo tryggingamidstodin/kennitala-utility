@@ -1,4 +1,4 @@
-import { Oops } from 'oops-error'
+import { operationalOops } from 'oops-error'
 
 // const isMod11 = (kt: string): boolean => {
 //   // Úrelt síðan 18.febrúar 2026 https://www.skra.is/um-okkur/frettir/frett/2025/05/14/Kennitolur-an-vartolu
@@ -162,9 +162,8 @@ export function getBirthdate(kt: string | number): Date {
     (Number(stringKt.substring(9, 10)) === 0 ? 2000 : 1900) +
     Number(stringKt.substring(4, 6))
   if (!isValidDate(stringKt)) {
-    throw new Oops({
+    throw operationalOops({
       message: 'Invalid date of birth. (kennitala: ' + kt + ')',
-      category: 'OperationalError',
       context: { kt },
     })
   }

@@ -57,6 +57,6 @@
     "url": "git+https://github.com/tryggingamidstodin/kennitala-utility.git"
   },
   "dependencies": {
-    "oops-error": "^2.5.0"
+    "oops-error": "^3.4.0"
   }
 }
